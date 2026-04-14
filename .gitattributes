@@ -1,0 +1,23 @@
+# 设定文件编码为UTF-8
+* text=auto eol=lf
+*.html text
+*.css text
+*.js text
+*.json text
+*.md text
+*.txt text
+
+# 二进制文件
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.svg binary
+*.ico binary
+*.wav binary
+*.mp3 binary
+*.m4a binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

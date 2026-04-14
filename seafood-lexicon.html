@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   潮汕饮食类词汇总表 | 南澳岛语调库
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .wave-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4f0f9 100%);
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        th {
+            white-space: nowrap;
+        }
+        .search-hit {
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.65);
+            border-radius: 0.75rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        /* ===== 潮汕话音标徽标 ===== */
+        .lexicon-pron {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .lexicon-pron sup {
+            font-size: 0.72em;
+            line-height: 0;
+            vertical-align: super;
+        }
+
+/* ===== 词条图片 ===== */
+.lexicon-photo-frame {
+    position: relative;
+    padding-top: 72%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+}
+.lexicon-photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+.lexicon-photo-frame:hover img {
+    transform: scale(1.02);
+}
+
+/* ===== 词条图片布局 ===== */
+.lexicon-entry-grid {
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .lexicon-entry-grid {
+        grid-template-columns: clamp(132px, 16vw, 200px) minmax(0, 1fr) clamp(220px, 28vw, 360px) !important;
+    }
+}
+.lexicon-photo-col {
+    align-self: center;
+}
+.lexicon-photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(148, 163, 184, 0.9);
+    font-size: 18px;
+}
+
+/* ===== 加载状态 ===== */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+.loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+  </style>
+ </head>
+ <body class="scroll-smooth bg-gray-50" id="top">
+  <!-- 页眉 -->
+  <header class="wave-bg py-8 px-4 md:px-8 border-b border-gray-200/60">
+   <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+     <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+      潮汕饮食类词汇总表
+     </h1>
+     <p class="text-sm md:text-base text-gray-600 max-w-2xl">
+      基于南澳岛语调库整理的饮食类潮汕话词条，涵盖海产、零食、调味品、补品、传统糕点及节庆仪式等多个子类，每个词条配有释义与三条例句，便于展示与标注录音。
+     </p>
+    </div>
+    <div class="flex items-center gap-3">
+     <a class="inline-flex items-center px-4 py-2 rounded-full bg-gray-800 text-white text-xs md:text-sm hover:bg-gray-900" href="index.html">
+      <i class="fas fa-arrow-left mr-2 text-[11px]">
+      </i>
+      返回首页
+     </a>
+    </div>
+   </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-4 md:px-8 py-8">
+   <!-- 顶部说明 + 搜索 + 类目导航 -->
+   <section class="mb-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
+     <!-- 搜索区域 -->
+     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+      <div>
+       <h2 class="text-lg font-semibold text-gray-800 mb-1">
+        词条快速检索
+       </h2>
+       <p class="text-xs md:text-sm text-gray-500">
+        在下方输入汉字关键字，可快速定位本页中的对应词条。
+       </p>
+      </div>
+      <!-- 搜索框 -->
+      <form class="w-full md:w-80" onsubmit="event.preventDefault(); performSearch();">
+       <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+         <i class="fas fa-search text-xs">
+         </i>
+        </span>
+        <input class="w-full pl-9 pr-16 py-2 text-xs md:text-sm rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 bg-gray-50 placeholder:text-gray-400" id="lexicon-search-input" placeholder="输入词条名称或关键字" type="text"/>
+        <button class="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-gray-900 text-white text-[11px] hover:bg-gray-800" type="submit">
+         搜索
+        </button>
+       </div>
+      </form>
+     </div>
+     <!-- 搜索结果展示 -->
+     <div class="hidden mb-4 border border-dashed border-gray-200 rounded-xl bg-gray-50/70 px-3 py-2" id="lexicon-search-results">
+      <div class="flex items-center justify-between mb-1">
+       <p class="text-[11px] text-gray-500" id="lexicon-search-summary">
+        请输入词条名称或关键字进行检索。
+       </p>
+       <button class="text-[11px] text-gray-400 hover:text-gray-600" onclick="clearSearch()" type="button">
+        清空
+       </button>
+      </div>
+      <ul class="divide-y divide-gray-100 text-xs md:text-sm" id="lexicon-search-results-list">
+      </ul>
+     </div>
+     <!-- 类目导航 -->
+     <div class="pt-2 border-t border-gray-100 mt-2" id="category-navigation">
+      <h2 class="text-lg font-semibold text-gray-800 mb-2">
+       类目导航
+      </h2>
+      <p class="text-xs md:text-sm text-gray-600 mb-4">
+       词条按不同类目组织，可点击下方标签快速跳转到对应类目。
+      </p>
+      <div class="flex flex-wrap gap-2" id="category-nav-links">
+       <!-- 类目链接将通过 JavaScript 动态生成 -->
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- 词条内容区域 - 将通过 JavaScript 动态生成 -->
+   <div id="lexicon-content">
+    <!-- 加载状态 -->
+    <div class="loading-container" id="loading-state">
+     <div class="loading-spinner"></div>
+     <p class="text-gray-600">正在加载词条数据...</p>
+    </div>
+   </div>
+  </main>
+  <footer class="border-t border-gray-200 mt-8 py-6 text-center text-xs text-gray-400">
+   南澳岛潮汕话语调库 · 饮食类词条
+  </footer>
+
+  <script>
+    // ===== 全局变量 =====
+    window.lexiconData = [];
+    window.lexiconCategories = {};
+    window.lexiconEntries = [];
+
+    // ===== 类目配置 =====
+    const categoryConfig = {
+        '海产品': { id: 'haichanpin', color: 'emerald', description: '以晒制、熬制、腌制等方式加工后的各类海产品，例如鱼片、干贝等。' },
+        '小吃': { id: 'xiaochi', color: 'amber', description: '街边摊、巷口小店、家庭常见的小吃类词汇，如草粿等。' },
+        '海产': { id: 'haichan', color: 'sky', description: '各类海产类词汇，包括藻类、贝类等。' },
+        '蔬菜': { id: 'shucai', color: 'green', description: '各类蔬菜类词汇，包括叶菜、根茎类蔬菜等。' },
+        '食材': { id: 'shicai', color: 'teal', description: '烹饪中常用的各种食材类词汇，包括肉类、调料等。' },
+        '水果': { id: 'shuiguo', color: 'fuchsia', description: '各类水果类词汇，包括当地特色水果。' },
+        '零食': { id: 'lingshi', color: 'pink', description: '各类休闲零食类词汇。' },
+        '调味品': { id: 'tiaoweipin', color: 'indigo', description: '潮汕特色调味品类词汇。' },
+        '补品': { id: 'bupin', color: 'rose', description: '具有滋补功效的海产类词汇。' },
+        '中药': { id: 'zhongyao', color: 'lime', description: '中草药类词汇。' },
+        '海鲜': { id: 'haixian', color: 'cyan', description: '新鲜海鲜类词汇。' },
+        '传统糕点': { id: 'gaodian', color: 'orange', description: '潮汕传统糕点类词汇。' },
+        '节庆仪式': { id: 'jieqing', color: 'violet', description: '节庆仪式相关词汇。' }
+    };
+
+    // ===== 语音播放功能 =====
+    function playAudio(id) {
+        var audio = document.getElementById(id);
+        if (!audio) {
+            console.error('找不到音频元素，ID:', id);
+            return;
+        }
+
+        console.log('准备播放音频，ID:', id, '当前src:', audio.src, 'currentSrc:', audio.currentSrc);
+
+        // 检查音频是否准备就绪
+        if (audio.readyState === 0) {
+            console.warn('音频尚未加载，尝试重新加载...');
+            audio.load();
+        }
+
+        // 播放当前之前，先把其他 audio 都停掉
+        document.querySelectorAll('audio').forEach(function (a) {
+            if (a !== audio) {
+                a.pause();
+                a.currentTime = 0;
+            }
+        });
+
+        if (audio.paused) {
+            audio.currentTime = 0;
+            var playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(function() {
+                    console.log('音频播放成功，ID:', id);
+                }).catch(function(error) {
+                    console.error('音频播放失败，ID:', id, '错误:', error);
+                    console.error('音频状态:', {
+                        readyState: audio.readyState,
+                        networkState: audio.networkState,
+                        error: audio.error,
+                        src: audio.src,
+                        currentSrc: audio.currentSrc
+                    });
+                });
+            }
+        } else {
+            audio.pause();
+            audio.currentTime = 0;
+            console.log('音频暂停，ID:', id);
+        }
+    }
+
+    // ===== 潮汕话音标格式化 =====
+    function formatTeochewPron(pron) {
+        if (!pron) return '';
+        return String(pron).trim().split(/\s+/).map(function (syllable) {
+            return syllable.replace(/([1-8])$/, '<sup>$1</sup>');
+        }).join(' ');
+    }
+
+    // ===== 生成音标徽标 =====
+    function createPronBadge(pron) {
+        if (!pron) return '';
+        var formattedPron = formatTeochewPron(pron);
+        return '<span class="lexicon-pron inline-flex items-baseline ml-2 px-2 py-0.5 rounded-full bg-gray-50 border border-gray-200 text-[11px] text-gray-500 font-normal tracking-wide" aria-label="潮汕话音标">[' + formattedPron + ']</span>';
+    }
+
+    // ===== 创建词条卡片 =====
+    function createLexiconCard(entry) {
+        var card = document.createElement('article');
+        card.className = 'bg-white rounded-xl border border-gray-100 shadow-sm p-4 md:p-5';
+        card.id = 'entry-' + entry.id;
+
+        // 顶部：词条名 + 类目 + 播放按钮
+        var topDiv = document.createElement('div');
+        topDiv.className = 'flex items-center justify-between gap-3 mb-3';
+
+        var leftDiv = document.createElement('div');
+        leftDiv.className = 'min-w-0';
+
+        var titleWrapper = document.createElement('div');
+        titleWrapper.className = 'flex items-center gap-2 mb-1';
+
+        var badge = document.createElement('span');
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-gray-900 text-white text-[11px]';
+        badge.textContent = '词条';
+
+        var title = document.createElement('h3');
+        title.className = 'text-base md:text-lg font-semibold text-gray-900';
+        title.innerHTML = '<span class="lexicon-term">' + entry.term + '</span>' + createPronBadge(entry.pron);
+
+        titleWrapper.appendChild(badge);
+        titleWrapper.appendChild(title);
+
+        var categoryLabel = document.createElement('p');
+        categoryLabel.className = 'text-[11px] text-gray-400 truncate';
+        categoryLabel.textContent = entry.category + '类 · 潮汕话（南澳岛语调）';
+
+        leftDiv.appendChild(titleWrapper);
+        leftDiv.appendChild(categoryLabel);
+
+        // 播放按钮
+        var playButton = null;
+        if (entry.audio) {
+            playButton = document.createElement('button');
+            playButton.className = 'inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-900 text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-gray-900';
+            playButton.setAttribute('aria-label', '播放"' + entry.term + '"的潮汕话读音');
+            playButton.setAttribute('title', '播放"' + entry.term + '"的潮汕话读音');
+            playButton.type = 'button';
+            playButton.onclick = function() { playAudio('audio-' + entry.id); };
+            playButton.innerHTML = '<span class="sr-only">播放"' + entry.term + '"的潮汕话读音</span><i class="fas fa-volume-up text-sm"></i>';
+        }
+
+        topDiv.appendChild(leftDiv);
+        if (playButton) {
+            topDiv.appendChild(playButton);
+        }
+
+        // 中部：左图 + 中解释 + 右造句
+        var gridDiv = document.createElement('div');
+        gridDiv.className = 'grid md:grid-cols-3 gap-4 text-xs md:text-sm text-gray-700 lexicon-entry-grid';
+
+        // 图片列
+        var photoCol = document.createElement('div');
+        photoCol.className = 'lexicon-photo-col';
+
+        var photoFrame = document.createElement('div');
+        photoFrame.className = 'lexicon-photo-frame border border-gray-100';
+
+        if (entry.image) {
+            var img = document.createElement('img');
+            var imagePath = String(entry.image).replace(/\\/g, '/');
+            img.src = imagePath;
+            img.alt = entry.term + ' 图片';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+
+            img.addEventListener('error', function () {
+                console.error('图片加载失败：', imagePath);
+                photoFrame.innerHTML = '<div class="lexicon-photo-placeholder" aria-hidden="true"><i class="fas fa-image"></i></div>';
+            });
+
+            photoFrame.appendChild(img);
+        } else {
+            photoFrame.innerHTML = '<div class="lexicon-photo-placeholder" aria-hidden="true"><i class="fas fa-image"></i></div>';
+        }
+
+        photoCol.appendChild(photoFrame);
+        gridDiv.appendChild(photoCol);
+
+        // 词条解释
+        var explainDiv = document.createElement('div');
+        explainDiv.className = 'space-y-1';
+
+        var explainTitle = document.createElement('div');
+        explainTitle.className = 'text-[13.9px] font-semibold tracking-widest text-gray-400 uppercase';
+        explainTitle.textContent = '词条解释';
+
+        explainDiv.appendChild(explainTitle);
+
+        if (entry.explanation && entry.explanation.length > 0) {
+            entry.explanation.forEach(function (exp) {
+                var p = document.createElement('p');
+                p.textContent = exp;
+                explainDiv.appendChild(p);
+            });
+        } else {
+            var emptyP = document.createElement('p');
+            emptyP.className = 'text-gray-400 italic';
+            emptyP.textContent = '暂无解释';
+            explainDiv.appendChild(emptyP);
+        }
+
+        gridDiv.appendChild(explainDiv);
+
+        // 词条造句
+        var sentenceDiv = document.createElement('div');
+        sentenceDiv.className = 'space-y-2';
+
+        var sentenceTitle = document.createElement('div');
+        sentenceTitle.className = 'text-[13.9px] font-semibold tracking-widest text-gray-400 uppercase';
+        sentenceTitle.textContent = '词条造句';
+
+        sentenceDiv.appendChild(sentenceTitle);
+
+        if (entry.sentences && entry.sentences.length > 0) {
+            var ol = document.createElement('ol');
+            ol.className = 'list-decimal list-inside space-y-1';
+            entry.sentences.forEach(function (sent) {
+                var li = document.createElement('li');
+                li.textContent = sent;
+                ol.appendChild(li);
+            });
+            sentenceDiv.appendChild(ol);
+        } else {
+            var emptySentP = document.createElement('p');
+            emptySentP.className = 'text-gray-400 italic';
+            emptySentP.textContent = '暂无例句';
+            sentenceDiv.appendChild(emptySentP);
+        }
+
+        gridDiv.appendChild(sentenceDiv);
+
+        // 组装卡片
+        card.appendChild(topDiv);
+        card.appendChild(gridDiv);
+
+        // 音频元素
+        if (entry.audio) {
+            var audio = document.createElement('audio');
+            audio.id = 'audio-' + entry.id;
+
+            // 安全地设置音频源，处理中文路径
+            try {
+                var audioPath = String(entry.audio).replace(/\\/g, '/');
+                audio.src = audioPath;
+
+                // 添加错误处理
+                audio.addEventListener('error', function(e) {
+                    console.error('音频加载失败 - 词条:', entry.term, '路径:', audioPath, '错误:', audio.error);
+                    console.error('错误代码:', audio.error ? audio.error.code : 'unknown');
+                    console.error('当前src:', audio.currentSrc);
+                });
+
+                // 添加加载成功监听
+                audio.addEventListener('canplay', function() {
+                    console.log('音频加载成功 - 词条:', entry.term);
+                });
+
+                // 添加加载中监听
+                audio.addEventListener('loadstart', function() {
+                    console.log('开始加载音频 - 词条:', entry.term, '路径:', audioPath);
+                });
+
+            } catch (error) {
+                console.error('音频元素创建异常 - 词条:', entry.term, '错误:', error);
+            }
+
+            card.appendChild(audio);
+        }
+
+        return card;
+    }
+
+    // ===== 生成类目区块 =====
+    function createCategorySection(category, entries, config) {
+        var section = document.createElement('section');
+        section.className = 'mb-10';
+        section.id = config.id;
+
+        var headerDiv = document.createElement('div');
+        headerDiv.className = 'flex items-center justify-between mb-3';
+
+        var title = document.createElement('h2');
+        title.className = 'text-xl md:text-2xl font-bold text-gray-800';
+        title.textContent = category + '类词条';
+
+        var backLink = document.createElement('a');
+        backLink.className = 'text-xs text-blue-600 hover:text-blue-700 inline-flex items-center';
+        backLink.href = '#top';
+        backLink.innerHTML = '返回顶部 <i class="fas fa-arrow-up ml-1 text-[10px]"></i>';
+
+        headerDiv.appendChild(title);
+        headerDiv.appendChild(backLink);
+
+        var description = document.createElement('p');
+        description.className = 'text-xs md:text-sm text-gray-600 mb-3';
+        description.textContent = config.description;
+
+        var cardsContainer = document.createElement('div');
+        cardsContainer.className = 'space-y-4';
+
+        entries.forEach(function (entry) {
+            var card = createLexiconCard(entry);
+            cardsContainer.appendChild(card);
+        });
+
+        section.appendChild(headerDiv);
+        section.appendChild(description);
+        section.appendChild(cardsContainer);
+
+        return section;
+    }
+
+    // ===== 加载并显示词条数据 =====
+    async function loadLexiconData() {
+        try {
+            var response = await fetch('seafood.json');
+            if (!response.ok) {
+                throw new Error('无法加载词条数据');
+            }
+            window.lexiconData = await response.json();
+
+            // 按类目分组
+            window.lexiconCategories = {};
+            window.lexiconData.forEach(function (entry) {
+                if (!window.lexiconCategories[entry.category]) {
+                    window.lexiconCategories[entry.category] = [];
+                }
+                window.lexiconCategories[entry.category].push(entry);
+            });
+
+            // 建立词条索引（用于搜索）
+            window.lexiconEntries = window.lexiconData.map(function (entry) {
+                return {
+                    id: entry.id,
+                    title: entry.term,
+                    category: entry.category,
+                    termNorm: entry.term_norm,
+                    alias: entry.alias || [],
+                    keywords: entry.keywords || [],
+                    explanation: entry.explanation || [],
+                    sentences: entry.sentences || []
+                };
+            });
+
+            // 生成类目导航
+            generateCategoryNavigation();
+
+            // 生成类目区块和词条卡片
+            renderLexiconContent();
+
+            // 隐藏加载状态
+            document.getElementById('loading-state').style.display = 'none';
+
+        } catch (error) {
+            console.error('加载词条数据失败:', error);
+            document.getElementById('loading-state').innerHTML =
+                '<p class="text-red-600">加载词条数据失败，请检查 seafood.json 文件是否存在。</p>';
+        }
+    }
+
+    // ===== 生成类目导航 =====
+    function generateCategoryNavigation() {
+        var navLinksContainer = document.getElementById('category-nav-links');
+        if (!navLinksContainer) return;
+
+        var categories = Object.keys(window.lexiconCategories).sort();
+        var categoryOrder = ['海产品', '小吃', '海产', '蔬菜', '食材', '水果', '零食', '调味品', '补品', '中药', '海鲜', '传统糕点', '节庆仪式'];
+
+        categoryOrder.forEach(function (category) {
+            if (window.lexiconCategories[category]) {
+                var config = categoryConfig[category] || { id: category.toLowerCase().replace(/\s+/g, '-'), color: 'gray' };
+                var link = document.createElement('a');
+                link.className = 'px-3 py-1 rounded-full border border-gray-200 text-xs text-gray-700 hover:border-gray-400 hover:text-gray-900 inline-flex items-center mb-2';
+                link.href = '#' + config.id;
+                link.innerHTML = '<i class="fas fa-circle mr-1 text-[8px] text-' + config.color + '-400"></i><span>' + category + '</span>';
+                navLinksContainer.appendChild(link);
+            }
+        });
+    }
+
+    // ===== 渲染词条内容 =====
+    function renderLexiconContent() {
+        var contentContainer = document.getElementById('lexicon-content');
+        if (!contentContainer) return;
+
+        // 保留加载状态元素
+        var loadingState = document.getElementById('loading-state');
+
+        // 清空其他内容
+        Array.prototype.slice.call(contentContainer.children).forEach(function (child) {
+            if (child.id !== 'loading-state') {
+                contentContainer.removeChild(child);
+            }
+        });
+
+        var categoryOrder = ['海产品', '小吃', '海产', '蔬菜', '食材', '水果', '零食', '调味品', '补品', '中药', '海鲜', '传统糕点', '节庆仪式'];
+
+        categoryOrder.forEach(function (category) {
+            var entries = window.lexiconCategories[category];
+            if (entries && entries.length > 0) {
+                var config = categoryConfig[category] || { id: category.toLowerCase().replace(/\s+/g, '-'), color: 'gray', description: '' };
+                var section = createCategorySection(category, entries, config);
+                contentContainer.appendChild(section);
+            }
+        });
+    }
+
+    // ===== 执行搜索（搜索 JSON 数据） =====
+    function performSearch() {
+        var input = document.getElementById('lexicon-search-input');
+        if (!input) return;
+
+        var query = input.value.trim();
+        var resultsBox = document.getElementById('lexicon-search-results');
+        var list = document.getElementById('lexicon-search-results-list');
+        var summary = document.getElementById('lexicon-search-summary');
+
+        if (!resultsBox || !list || !summary) return;
+
+        // 清空旧结果
+        list.innerHTML = '';
+
+        if (!query) {
+            summary.textContent = '请输入词条名称或关键字进行检索。';
+            resultsBox.classList.remove('hidden');
+            return;
+        }
+
+        var q = query.toLowerCase();
+
+        // 搜索 JSON 数据中的：词条、别名、关键词、解释、例句
+        var matches = (window.lexiconEntries || []).filter(function (e) {
+            // 搜索词条
+            if (e.title && e.title.toLowerCase().indexOf(q) !== -1) return true;
+            // 搜索规范化词条
+            if (e.termNorm && e.termNorm.toLowerCase().indexOf(q) !== -1) return true;
+            // 搜索别名
+            if (e.alias && e.alias.some(function (a) { return a.toLowerCase().indexOf(q) !== -1; })) return true;
+            // 搜索关键词
+            if (e.keywords && e.keywords.some(function (k) { return k.toLowerCase().indexOf(q) !== -1; })) return true;
+            // 搜索解释
+            if (e.explanation && e.explanation.some(function (exp) { return exp.toLowerCase().indexOf(q) !== -1; })) return true;
+            // 搜索例句
+            if (e.sentences && e.sentences.some(function (sent) { return sent.toLowerCase().indexOf(q) !== -1; })) return true;
+
+            return false;
+        });
+
+        if (matches.length === 0) {
+            summary.textContent = '未找到与"' + query + '"相关的词条。';
+        } else {
+            summary.textContent = '共找到 ' + matches.length + ' 个与"' + query + '"相关的词条：';
+
+            matches.forEach(function (e) {
+                var li = document.createElement('li');
+                li.className = 'py-1.5 flex items-center justify-between cursor-pointer hover:bg-white hover:shadow-sm rounded-lg px-2 -mx-2';
+
+                var left = document.createElement('div');
+
+                var titleDiv = document.createElement('div');
+                titleDiv.className = 'text-gray-800';
+                titleDiv.textContent = e.title;
+
+                var catDiv = document.createElement('div');
+                catDiv.className = 'text-[11px] text-gray-400';
+                catDiv.textContent = e.category;
+
+                left.appendChild(titleDiv);
+                left.appendChild(catDiv);
+
+                var icon = document.createElement('i');
+                icon.className = 'fas fa-arrow-down text-[10px] text-gray-300';
+
+                li.appendChild(left);
+                li.appendChild(icon);
+
+                // 点击结果：滚动并高亮对应词条卡片
+                li.addEventListener('click', function () {
+                    var target = document.getElementById('entry-' + e.id);
+                    if (!target) return;
+
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // 短暂高亮
+                    target.classList.add('search-hit');
+                    setTimeout(function () {
+                        target.classList.remove('search-hit');
+                    }, 1200);
+                });
+
+                list.appendChild(li);
+            });
+        }
+
+        resultsBox.classList.remove('hidden');
+    }
+
+    // ===== 清空搜索 =====
+    function clearSearch() {
+        var input = document.getElementById('lexicon-search-input');
+        var resultsBox = document.getElementById('lexicon-search-results');
+        var summary = document.getElementById('lexicon-search-summary');
+        var list = document.getElementById('lexicon-search-results-list');
+
+        if (input) input.value = '';
+        if (list) list.innerHTML = '';
+        if (summary) summary.textContent = '请输入词条名称或关键字进行检索。';
+        if (resultsBox) resultsBox.classList.add('hidden');
+    }
+
+    // ===== 页面加载完成后执行 =====
+    document.addEventListener('DOMContentLoaded', function () {
+        // 加载词条数据
+        loadLexiconData();
+    });
+  </script>
+ </body>
+</html>

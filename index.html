@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潮汕海鲜图鉴 · 探寻潮汕饮食文化中的海洋密码</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .wave-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4f0f9 100%);
+        }
+        .seafood-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%);
+        }
+        .culinary-tip {
+            border-left: 3px solid #3B82F6;
+        }
+        .cultural-note {
+            border-left: 3px solid #10B981;
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- 页眉 -->
+    <header class="wave-bg py-12 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">南澳岛海鲜图鉴</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">探寻南澳岛饮食文化中的海洋密码</p>
+            <div class="mt-8 flex justify-center">
+                <div class="seafood-icon rounded-full flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-fish text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+     
+    <main class="max-w-6xl mx-auto py-8 px-4 md:px-8">
+        <!-- 简介部分 -->
+    <!-- 简介部分 · 项目介绍 -->
+    <section class="mb-12 bg-white rounded-xl shadow-sm p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-3">
+            项目简介 · 基于南澳岛饮食文化的潮汕方言语音语料库构建
+        </h2>
+
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-4">
+            本网页隶属于汕头大学大学生创新创业训练计划项目“基于南澳岛饮食文化的潮汕方言语音语料库构建”。项目通过田野调查、
+            深度访谈与文献研究，系统采集与南澳岛饮食相关的潮汕话语料，并以
+            “词条＋录音＋文化注释”的形式进行整理和可视化展示，重点呈现海鲜词汇及其背后的饮食文化。
+        </p>
+
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-5">
+            团队以南澳岛为主要田野点，围绕海鲜食材、烹饪技艺与节庆食俗等场景，
+            逐步构建兼具学术价值与公众可读性的潮汕方言语料库，为后续方言研究、
+            非遗保护及南澳文旅发展提供基础数据支持。
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- 01 项目方向 -->
+            <div class="bg-blue-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-500 text-white text-xs font-semibold mr-2">
+                        01
+                    </span>
+                    <h3 class="text-sm font-semibold text-gray-800">项目方向</h3>
+                </div>
+                <p class="text-xs text-gray-600">
+                    围绕“南澳岛饮食文化”，构建以海鲜词汇为核心的潮汕方言语音语料库，
+                    建立“词汇－语音－文化注释”三位一体的基础数据库。
+                </p>
+            </div>
+
+            <!-- 02 实施周期 -->
+            <div class="bg-green-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-green-500 text-white text-xs font-semibold mr-2">
+                        02
+                    </span>
+                    <h3 class="text-sm font-semibold text-gray-800">实施周期</h3>
+                </div>
+                <p class="text-xs text-gray-600">
+                    项目周期为 2025 年 5 月至 2026 年 5 月，综合运用文献研究、
+                    实地调研、录音采集与深度访谈等多种方法推进。
+                </p>
+            </div>
+
+            <!-- 03 语料范围 -->
+            <div class="bg-yellow-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-yellow-500 text-white text-xs font-semibold mr-2">
+                        03
+                    </span>
+                    <h3 class="text-sm font-semibold text-gray-800">语料范围</h3>
+                </div>
+                <p class="text-xs text-gray-600">
+                    覆盖海鲜食材、加工海产、小吃零食、调味品、滋补品及节庆饮食等多个类目，
+                    配套词条解释与示例句。
+                </p>
+            </div>
+
+            <!-- 04 应用愿景 -->
+            <div class="bg-purple-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-purple-500 text-white text-xs font-semibold mr-2">
+                        04
+                    </span>
+                    <h3 class="text-sm font-semibold text-gray-800">应用愿景</h3>
+                </div>
+                <p class="text-xs text-gray-600">
+                    通过数字化方式抢救性保护饮食类方言语料，为潮汕方言研究、
+                    非物质文化遗产保护以及南澳岛文旅推广提供基础支撑。
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+        
+        <!-- 饮食类词汇（海鲜为主） -->
+        <section class="mb-16">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-2xl font-bold text-gray-800">饮食类词汇</h2>
+                <!-- 右上角入口：统一成“打开全部饮食类词汇与类目”的按钮样式 -->
+                <a href="seafood-lexicon.html"
+                   class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-gray-800 text-white text-xs font-medium hover:bg-gray-900">
+                    <span>打开全部饮食类词汇与类目</span>
+                    <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                </a>
+            </div>
+
+            <p class="text-gray-600 text-sm mb-6">
+                基于南澳岛语调库整理的潮汕饮食类词条，目前以海鲜相关词汇为主。下方展示 6 个代表性类目，完整 10 大类与全部词条请在总表中查看。
+            </p>
+
+            <!-- 首页展示 6 个示例类目，每个卡片都有 hover 上移 + 阴影动画 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- 海鲜类词条 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-fish text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">海鲜类词条</h3>
+                            <p class="text-xs text-gray-500">活鲜 · 冰鲜鱼虾蟹贝</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        收录日常菜市场、海鲜大排档中常见的鱼、虾、蟹、贝等词条，配合录音呈现不同场景下的真实称呼和语调。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>皇帝蟹、沙龙鱼、小青龙等
+                    </div>
+                </div>
+
+                <!-- 海产类词条 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-sky-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-water text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">海产类词条</h3>
+                            <p class="text-xs text-gray-500">海藻 · 干货 · 海中蔬菜</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        以龙须菜、紫菜等为代表，涵盖潮汕人餐桌上常见的“海里菜”，适合做饮食文化与生态环境的对读。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>龙须菜、紫菜等
+                    </div>
+                </div>
+
+                <!-- 海产品类词条 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-box-open text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">海产品类词条</h3>
+                            <p class="text-xs text-gray-500">晒制 · 熬制 · 腌制海味</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        重点记录鱼片、干贝、鱿鱼干等经过加工后的海味称呼，方便区分活鲜与制成品在潮汕话中的不同说法。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>红娘鱼片等
+                    </div>
+                </div>
+
+                <!-- 小吃类词条 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-cookie-bite text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">小吃类词条</h3>
+                            <p class="text-xs text-gray-500">墟市 · 巷口 · 家常小食</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        记录草粿、粿品、油炸小点等日常小吃的称呼，贴近日常买吃、摆摊场景，适合做对话语料。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>潮汕草粿等
+                    </div>
+                </div>
+
+                <!-- 零食类词条 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-ice-cream text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">零食类词条</h3>
+                            <p class="text-xs text-gray-500">包装零食 · 凉果蜜饯</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        包括鱼片干、虾条、香黄膏等适合搭茶或随手吃的零食，用于呈现现代包装食品中的潮汕话用法。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>香黄膏等
+                    </div>
+                </div>
+
+                <!-- 调味品·补品·中药等 -->
+                <div class="card bg-white rounded-xl shadow-sm border border-gray-100 p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-mortar-pestle text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-semibold text-gray-800">调味品 · 补品等</h3>
+                            <p class="text-xs text-gray-500">酱料 · 花胶 · 中药食材</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed flex-1">
+                        覆盖鱼露精、红鸡胶、陈皮等介于“食”与“药”之间的食材，方便从词汇层面观察潮汕人对滋补与养生的理解。
+                    </p>
+                    <div class="mt-3 text-xs text-gray-500">
+                        <span class="font-semibold">示例词条：</span>鱼露精、红鸡胶、陈皮等
+                    </div>
+                </div>
+
+            </div>
+
+            <!--
+            保留：饮食类完整类目一览（共 10 类）
+            这部分暂时不显示，如需恢复只要去掉注释即可
+
+            <div class="mt-8 bg-gray-50 border border-dashed border-gray-200 rounded-xl p-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div class="text-sm text-gray-600">
+                        <div class="font-semibold text-gray-700 mb-1">饮食类完整类目一览（共 10 类）</div>
+                        <div class="text-xs text-gray-500">
+                            海产品、小吃、海产、零食、调味品、补品、中药、海鲜、传统糕点、节庆仪式等，将在词条总表中按类目展开展示，并配套录音。
+                        </div>
+                    </div>
+                    <a href="seafood-lexicon.html"
+                       class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-gray-800 text-white text-xs font-medium hover:bg-gray-900">
+                        打开全部饮食类词汇与类目
+                        <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+            -->
+        </section>
+
+        <!-- 日常用语类词汇 -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-2xl font-bold text-gray-800">日常用语类词汇</h2>
+                <a href="daily-lexicon.html"
+                class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-gray-800 text-white text-xs font-medium hover:bg-gray-900">
+                    <span>打开全部日常用语词汇与类目</span>
+                    <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                </a>
+            </div>
+            <p class="text-gray-600 text-sm mb-6">
+                以南澳岛语调为基础，收录日常生活中高频出现的潮汕话表达，涵盖口感、烹饪、生活习俗和器具等场景，方便做口语学习和语音研究。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- 1. 问候寒暄类 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-sky-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-hand-peace text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">问候寒暄类</h3>
+                            <p class="text-xs text-gray-500">打招呼 · 问候健康 · 客套话</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        记录日常见面时的问候、寒暄用语及其语调变化，为口语练习和语音对比提供素材。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">你食未？</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">做好未？</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">慢慢来</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 亲属称呼·人际类 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-users text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">亲属称呼·人际类</h3>
+                            <p class="text-xs text-gray-500">长辈 · 平辈 · 亲戚关系</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        收录潮汕家庭中细腻的称呼系统，帮助理清辈分与关系，也方便后续做社会语言学分析。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">阿嫲</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">舅公</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">表叔</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 口感描述 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-face-smile text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">口感描述</h3>
+                            <p class="text-xs text-gray-500">酸甜苦辣 · 爽脆弹糯 · 鲜香浓淡</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        收录描述食物味道与入口感觉的高频说法，适合用于饮食场景口语表达，也便于观察潮汕话里细致的感官分类。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">这项真脆。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">食落去足甜。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">口感真Q。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 烹饪方式 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-fire-burner text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">烹饪方式</h3>
+                            <p class="text-xs text-gray-500">煮 · 炒 · 炆 · 炸 · 蒸焗</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        记录潮汕家常厨房中常见的做菜动词和处理方式，便于结合买菜、做饭、上桌等完整生活流程进行语音采集。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">着去炆。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">这项拿去蒸。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">先落鼎炒。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 习俗、生活场景语言 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-house-chimney-user text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">习俗、生活场景语言</h3>
+                            <p class="text-xs text-gray-500">做节 · 待客 · 买菜 · 出门办事</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        汇集做节、待客、走亲访友、赶集买菜等场景中的常用表达，能更直观呈现南澳本地生活语感与习惯说法。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">今旦着去拜老爷。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">请人客先坐。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">去墟市买菜。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. 饮器炊具 -->
+                <div class="card bg-white rounded-xl shadow-sm p-5 flex flex-col">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white mr-3">
+                            <i class="fas fa-mug-hot text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">饮器炊具</h3>
+                            <p class="text-xs text-gray-500">茶具 · 碗盘 · 锅鼎 · 厨房器物</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                        收录工夫茶饮器与日常厨房炊具名称，便于结合饮食动作、家庭分工和地方生活方式展开词汇展示与录音整理。
+                    </p>
+                    <div class="mt-auto border-t border-gray-100 pt-3">
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-600">
+                            <span class="px-2 py-1 rounded-full bg-gray-50">茶瓯拿来。</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">鼎仔洗净未？</span>
+                            <span class="px-2 py-1 rounded-full bg-gray-50">箸放桌顶。</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- 更多海鲜品种 -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">更多特色海鲜</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 红谷 -->
+                <div class="card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start">
+                        <div class="bg-gray-100 rounded-lg p-3 mr-4">
+                            <i class="fas fa-fish text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">红谷鱼</h3>
+                            <p class="text-gray-600 text-sm mb-2">鲷科赤鲷 | 因栖息红树林区得名</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">煮金不换</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">鱼饭</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">煎封</span>
+                            </div>
+                            <p class="text-gray-500 text-sm">"红红火火"的吉祥象征，商铺开张祭祀常用</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 鲳鱼 -->
+                <!--
+                <div class="card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start">
+                        <div class="bg-gray-100 rounded-lg p-3 mr-4">
+                            <i class="fas fa-fish text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">鲳鱼</h3>
+                            <p class="text-gray-600 text-sm mb-2">银鲳、金鲳等 | "一鲳抵三鲜"之说</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">蒸菜脯粒</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">煎炸</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">红烧</span>
+                            </div>
+                            <p class="text-gray-500 text-sm">象征平安昌隆，入宅乔迁必备供品</p>
+                        </div>
+                    </div>
+                </div>
+                -->
+                <!-- 沙龙 海鲶鱼 -->
+                <div class="card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start">
+                        <div class="bg-gray-100 rounded-lg p-3 mr-4">
+                            <i class="fas fa-fish text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">沙龙鱼</h3>
+                            <p class="text-gray-600 text-sm mb-2">海鲶鱼土称 | 体表黏液丰富</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">煮咸菜</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">炖当归</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">豆腐同煮</span>
+                            </div>
+                            <p class="text-gray-500 text-sm">渔民视为海底清洁工，忌直接称呼学名</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 虎虾 -->
+                <div class="card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start">
+                        <div class="bg-gray-100 rounded-lg p-3 mr-4">
+                            <i class="fas fa-fish text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">虎虾</h3>
+                            <p class="text-gray-600 text-sm mb-2">斑节对虾 | 因体表虎纹得名</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">刺身</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">熬粥</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">豉油生腌</span>
+                            </div>
+                            <p class="text-gray-500 text-sm">"虾"与"哈"同音，寓意笑口常开，喜庆场合必备</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 小青龙 -->
+                <div class="card bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start">
+                        <div class="bg-gray-100 rounded-lg p-3 mr-4">
+                            <i class="fas fa-fish text-gray-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">小青龙</h3>
+                            <p class="text-gray-600 text-sm mb-2">澳洲淡水龙虾 | 外壳青绿肉质紧实</p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">焗伊面</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">蒜蓉蒸</span>
+                                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded">椒盐</span>
+                            </div>
+                            <p class="text-gray-500 text-sm">"龙腾四海"的吉祥寓意，商务宴请首选食材</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文化特色 -->
+        <section class="mb-12 bg-white rounded-xl shadow-sm p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">潮汕海鲜文化特色</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 p-5 rounded-lg">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-blue-100 p-2 rounded-full mr-3">
+                            <i class="fas fa-utensils text-blue-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800">烹饪技艺</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">潮汕海鲜烹饪讲究原汁原味，注重火候掌握，发展出白灼、生腌、鱼饭等独特技法，最大限度保留海鲜的鲜美。</p>
+                </div>
+                <div class="bg-green-50 p-5 rounded-lg">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-green-100 p-2 rounded-full mr-3">
+                            <i class="fas fa-calendar-alt text-green-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800">时令讲究</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">潮汕人深谙"不时不食"之道，每种海鲜都有最佳食用季节，如农历六月火点鱼最肥美，三月沙龙鱼最当时。</p>
+                </div>
+                <div class="bg-purple-50 p-5 rounded-lg">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-purple-100 p-2 rounded-full mr-3">
+                            <i class="fas fa-praying-hands text-purple-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800">祭祀文化</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">海鲜在潮汕祭祀文化中地位重要，不同场合选用不同海鲜，如拜月娘需金鲳银鲳成对，婚礼必上整条火点鱼。</p>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center text-gray-400 text-sm">
+                <p>语料库内容来自“基于南澳岛饮食文化的潮汕方言语音语料库构建”项目组</p>
+                <p class="mt-1">最后更新时间为2026-4-13</p>
+                <p class="mt-1">图片来源：网络、百度百科、小红书等</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
